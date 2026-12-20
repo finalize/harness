@@ -1,0 +1,4 @@
+{
+  "name": "harness",
+  "description": "自分用のハーネスのうち、Claude Code に仕組みで効かせる部分（フック）。マーケットプレイスには出さず、CLAUDE_CODE_PLUGIN_DIRS でフォルダを指して読ませる。"
+}
