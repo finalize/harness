@@ -82,6 +82,7 @@ bash_call "$ask"
 edit /work/app/src/price.ts
 blocks "Codex に頼んだ後にコードを変えていれば止める"
 lacks "依頼より前に変えたファイルは、理由に出さない" "cart.ts" "$(reason)"
+has "止めた理由は、1つの作業で2回目を頼ませない（Codex の利用枠がすぐ無くなる）" "もう頼んでいれば、頼み直さない" "$(reason)"
 
 new_transcript two-reviews
 edit /work/app/src/a.ts
