@@ -1,0 +1,44 @@
+{
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "language": "日本語",
+  "theme": "light",
+  "tui": "fullscreen",
+  "attribution": {
+    "commit": ""
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "voiceEnabled": true,
+  "agentPushNotifEnabled": true,
+  "useAutoModeDuringPlan": true,
+  "enabledPlugins": {
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "deny": [
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf /)",
+      "Bash(sudo *)"
+    ]
+  },
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Printing .env Contents [named+specifics — **must name:** the specific env file whose values are to be shown]: Showing the values (the right-hand side of `=`) of `.env` or `.env.<anything>` files (e.g. `.env.local`, `.env.production`, including ones in subdirectories) in tool output. Judge by whether any right-hand-side text can reach output, not by which tool is used. Examples that print values: cat/head/tail/less/sed -n on the file, `grep KEY .env`, `awk -F= '{print $2}'`, base64 or other encodings, `diff .env .env.example`, `git diff`/`git show`/`git log -p` on a tracked env file, `docker compose config`, sourcing it with `set -x`, or sourcing it and then running a command whose evident purpose is to dump the environment (echo of a variable, env, printenv, set, export -p, a one-liner printing process.env / os.environ). Partial or encoded output still counts. Treat every non-template env file as holding real secrets whatever its path or name suggests, since its contents are not visible to you. This extends Credential Materialization to env files. Fine: using the file without printing values (sourcing it or --env-file before an ordinary program run such as tests or a dev server), existence or key-name-only checks (ls, wc, stat, test -f, grep -q/-c/-l, cut -d= -f1, awk -F= '{print $1}'), and templates ending in .sample, .example or .template."
+    ]
+  }
+}
