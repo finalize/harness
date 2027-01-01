@@ -2,7 +2,7 @@
 # .env 系ファイルの値がエージェントの出力に出るのを止める（テンプレートは許可する）。
 # - Read / Grep: 対象ファイルなら deny
 # - Bash: 値を出力する明らかなパターンだけ deny。使うだけのコマンドは通す。
-#   判断に迷うものは auto mode の soft_deny ルール（new-mac/settings.json の autoMode）に任せる。
+#   判断に迷うものは auto mode の soft_deny ルール（dotfiles の claude/settings.json の autoMode）に任せる。
 #
 # 対象: .env と .env.<何か>（.env.local / .env.production など）
 # 許可: 末尾が .sample / .example / .template のもの

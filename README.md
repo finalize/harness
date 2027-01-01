@@ -21,7 +21,7 @@ plugin/                  ← Claude Code のプラグイン（フック）。~/.
 
 - **常に読む指示。** プラグインの中の `CLAUDE.md` は読まれない（Claude Code の文書の記述）。だから `CLAUDE.md` から読み込む
 - **`settings.json` の中身。** Claude Code 自身が書き込むファイル（`/model` の保存先など）。`install.sh` が触るのは `env.CLAUDE_CODE_PLUGIN_DIRS` の1つだけ。
-  新しい Mac で最初に入れる分は `new-mac/settings.json` に置き、`new-mac/settings.sh` で1度だけ足す
+  新しい Mac で最初に入れる分は、dotfiles（非公開）の `claude/` に置く
 
 ## 入れる
 
@@ -38,32 +38,7 @@ git clone git@github.com:finalize/harness.git    # 置き場所はどこでも�
 初めて入れるときは、`~/.claude/CLAUDE.md` に手で書いてあった決まりのうち、`instructions/` に移したものを消す。
 `install.sh` はほかの行に触らないので、消さないと同じ決まりが2回載る。
 
-### 新しい Mac を作るとき
-
-1. Homebrew、1Password（SSH の鍵と `.env`）、Claude Code、Rex を、それぞれの公式の手順で入れる。
-2. この3つを clone する。
-
-   ```sh
-   mkdir -p ~/ghq/github.com/finalize && cd ~/ghq/github.com/finalize
-   for r in harness skills mods; do git clone "https://github.com/finalize/$r.git"; done
-   ```
-
-3. 道具と設定を入れる。どれも、流し直して困らない。`brew bundle` の後に `codex` を一度起動しておく（`~/.codex` が無いと、2つの `install.sh` が Codex の分を飛ばす）。
-
-   ```sh
-   brew bundle --file harness/new-mac/Brewfile
-   harness/new-mac/settings.sh     # いつもの設定を ~/.claude/settings.json に足す。すでにある項目は変えない
-   harness/install.sh
-   skills/install.sh
-   ```
-
-4. `mods` の `activity-band` の場所を、`~/.claude/settings.json` の `env.CLAUDE_CODE_PLUGIN_DIRS` に `:` で足す。
-5. `.env` は 1Password の Environments から、元の場所につなぎ直す。値を Claude に読ませない（取り込みは、アプリの「Import .env file」でする）。
-6. ここに無いものを、バックアップから戻す: `~/.claude/projects/*/memory`、シェルと git とエディタの設定、署名の鍵、Git に入れていない作業。
-
-Homebrew に無いアプリ（Xcode、Docker など）、`nvm` と `bun`、各サービスへのログインは、手で入れ直す。
-`new-mac/settings.json` には、案件ごとの値（`autoMode.environment`）、ほかのアプリが足したフック、確認を飛ばす設定（`skip` で始まるもの）を入れない。
-`Brewfile` は `brew bundle dump` から作った。入れる道具を変えたら直す。
+新しい Mac を作る手順、Homebrew の一覧、Claude Code のいつもの設定は、dotfiles（非公開）に置く。
 
 ### 更新するとき
 
